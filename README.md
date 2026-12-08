@@ -198,6 +198,7 @@ The timeline shows 90 fps. At 60 fps there's one AI frame between each pair of r
   frames, and players report it running well on an RTX 5080, but no 120 fps clip or live measurement is
   published yet.
 - **1080p.** Remote Play arrives at 1080p, so the picture is a little softer than HDMI straight from the console.
+  For the sharpest stream, set chiaki-ng to 1080p and H.265 with a high Bitrate (see the FAQ).
 - **HDR** (*Experimental*, Settings → HDR, off by default). For a PS5 streaming in HDR: pick the H.265 HDR codec in
   chiaki-ng, then turn HDR on. **On, shown in SDR** gives the stream its real colours on any monitor. **On, HDR
   output** keeps it HDR all the way to a monitor with Windows' HDR on, with Looks and RTX VSR off. A contributor has
@@ -251,6 +252,15 @@ frames came to the real ones. **Copy results** puts the full report on the clipb
 No. Nothing is installed on the console. Your PC receives the Remote Play stream the way Sony's own Remote Play app
 does, through chiaki-ng, a free, unofficial Remote Play app. You sign in to PSN once in chiaki-ng to register the
 console, as you would in Sony's app.
+</details>
+
+<details>
+<summary><b>The picture looks blurry or blocky</b></summary>
+
+Check chiaki-ng's own Stream settings, which decide the stream SmoovPlay gets from the PS5: **Resolution** 1080p,
+**Codec** H.265, and a **Bitrate** above automatic (15 Mbps at 1080p), such as 50000 on a wired network. Changing
+Resolution there puts Bitrate back to automatic. Then end the stream and connect again. Since 0.3.15, SmoovPlay
+says so on the picture when the stream is H.264 or under 1080p, or hasn't got past 20 Mbps in its first 3 minutes.
 </details>
 
 <details>
