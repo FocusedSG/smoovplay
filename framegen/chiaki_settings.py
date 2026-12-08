@@ -66,7 +66,7 @@ def match_codec(hdr_setting: str, nvidia: bool, key: str = KEY, device: str | No
     except FileNotFoundError:
         pass  # chiaki-ng hasn't run yet: H.265, its default
     except OSError as e:
-        print(f"[chiaki] couldn't read chiaki-ng's codec setting ({e}); pick it in chiaki-ng's Video settings")
+        print(f"[chiaki] couldn't read chiaki-ng's codec setting ({e}); pick it in chiaki-ng's Stream settings")
         return None
     changes = {name: new for name in NAMES if (new := wanted(hdr_setting, current[name], hdr_display, nvidia))}
     if not changes:
@@ -76,7 +76,7 @@ def match_codec(hdr_setting: str, nvidia: bool, key: str = KEY, device: str | No
             for name, new in changes.items():
                 winreg.SetValueEx(k, name, 0, winreg.REG_SZ, new)
     except OSError as e:
-        print(f"[chiaki] couldn't set chiaki-ng's codec ({e}); pick it in chiaki-ng's Video settings")
+        print(f"[chiaki] couldn't set chiaki-ng's codec ({e}); pick it in chiaki-ng's Stream settings")
         return None
     was = current[next(iter(changes))] or PLAIN
     why = "this display has Windows' HDR on" if hdr_display else "SmoovPlay's HDR is on"
